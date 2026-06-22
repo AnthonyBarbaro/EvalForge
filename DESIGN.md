@@ -2,32 +2,28 @@
 name: EvalForge
 description: Human feedback and LLM evaluation operations dashboard
 colors:
-  bg: "#eef4f2"
+  bg: "#f6f8fb"
   surface: "#ffffff"
-  surface-raised: "#f8fbfa"
-  surface-sidebar: "#111817"
-  surface-sidebar-2: "#18211f"
-  surface-2: "#e8f0ed"
-  text: "#101615"
-  text-inverse: "#f4fbf8"
-  text-strong: "#1d2925"
-  text-secondary: "#354640"
-  table-head-text: "#4e625b"
-  muted: "#66756f"
-  muted-inverse: "#9fb1ab"
-  line: "#cfdbd7"
-  line-strong: "#b9c8c3"
-  line-inverse: "#263632"
-  bar-bg: "#dce7e3"
-  teal: "#009f8a"
-  teal-hover: "#007f70"
-  teal-dark: "#003d36"
-  teal-border: "#6fd9ca"
-  teal-border-strong: "#00b39b"
-  teal-bg: "#dff8f4"
-  blue: "#2563eb"
-  blue-bg: "#eaf1ff"
-  blue-border: "#b9ccff"
+  surface-raised: "#f8fafc"
+  surface-nav: "#f1f5f9"
+  surface-tint: "#eef6f4"
+  text: "#152033"
+  text-strong: "#0f172a"
+  text-secondary: "#334155"
+  muted: "#64748b"
+  line: "#d8e0ea"
+  line-strong: "#b8c3d1"
+  bar-bg: "#e5edf5"
+  logo-bg: "#122033"
+  teal: "#0e9488"
+  teal-hover: "#0b7d74"
+  teal-dark: "#075e58"
+  teal-border: "#8bdad1"
+  teal-border-strong: "#0faaa0"
+  teal-bg: "#e3f7f4"
+  indigo: "#4054d6"
+  indigo-bg: "#eef2ff"
+  indigo-border: "#c7d2fe"
   amber: "#a65f00"
   amber-strong: "#7a4300"
   amber-bg: "#fff7e8"
@@ -41,7 +37,7 @@ colors:
 typography:
   headline:
     fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif"
-    fontSize: "26px"
+    fontSize: "28px"
     fontWeight: 760
     lineHeight: 1.15
     letterSpacing: "0"
@@ -78,7 +74,7 @@ spacing:
   sm: "8px"
   md: "12px"
   lg: "16px"
-  xl: "24px"
+  xl: "28px"
 components:
   button-primary:
     backgroundColor: "{colors.teal}"
@@ -109,33 +105,33 @@ components:
 
 ## 1. Overview
 
-**Creative North Star: "Futuristic Evaluation Console"**
+**Creative North Star: "Light Evaluation Workspace"**
 
-EvalForge is a product UI for expert evaluation work. The interface should feel like a focused operations console: dark command chrome, clean data surfaces, crisp borders, and restrained signal color. It should look modern without becoming theatrical.
+EvalForge is a product UI for expert evaluation work. The interface should feel like a clean workspace: light surfaces, horizontal navigation, precise controls, and enough contrast to make datasets, labels, failures, and regression status easy to scan.
 
-The system rejects flashy AI SaaS gradients, glassmorphism, decorative glows, oversized hero layouts, and marketing-card composition. It uses a dense, predictable product layout so metrics, labels, failures, and run status stay easy to scan.
+The system avoids dark-console styling, decorative gradients, glassmorphism, oversized rounded cards, and marketing-style composition. It should feel simple, calm, and trustworthy.
 
 **Key Characteristics:**
 
-- Dark navigation and header chrome around light working surfaces.
-- Dense but readable operational layout.
-- Teal reserved for primary action, active navigation, and measured progress.
-- Semantic state colors for success, warning, error, and selected state.
+- Light top bar and horizontal tab rail instead of a dark command sidebar.
+- Compact metrics and tables with clear borders.
+- Teal reserved for primary action and measured progress.
+- Indigo reserved for current navigation state.
 - Standard product controls: tables, tabs, buttons, fields, chips, and status pills.
-- Explicit labels and icons for status rather than color-only communication.
+- Explicit labels and icons for state; color is never the only signal.
 
 ## 2. Colors
 
-The palette is a simple console system: a cool green-gray workspace, near-black app chrome, white data surfaces, and controlled teal accents.
+The palette is a restrained light workspace: cool neutral background, white work surfaces, dark ink, teal actions, and indigo selection.
 
 ### Primary
 
-- **Operational Teal** (#009f8a): Primary actions, active navigation, progress bars, and the brand mark. Use sparingly.
-- **Deep Teal** (#003d36): Dark selected or high-contrast teal surfaces.
+- **Operational Teal** (#0e9488): Primary actions, progress bars, and evaluation signal.
+- **Deep Teal** (#075e58): Icon emphasis and high-contrast teal details.
 
 ### Secondary
 
-- **Selection Blue** (#2563eb): Reserved for link-like emphasis or imported semantic states. Do not use it as a broad decorative accent.
+- **Navigation Indigo** (#4054d6): Active navigation and selected state only.
 
 ### Tertiary
 
@@ -145,26 +141,23 @@ The palette is a simple console system: a cool green-gray workspace, near-black 
 
 ### Neutral
 
-- **Workspace Background** (#eef4f2): App body background.
+- **Workspace Background** (#f6f8fb): App body background.
 - **Surface White** (#ffffff): Panels, tables, controls, and output cards.
-- **Raised Surface** (#f8fbfa): Inputs and subtle row hover.
-- **Command Chrome** (#111817): Top bar and navigation rail.
-- **Command Chrome Raised** (#18211f): Dark hover and secondary header controls.
-- **Raised Neutral** (#e8f0ed): Table headers and secondary surface bands.
-- **Ink** (#101615): Primary text.
-- **Inverse Ink** (#f4fbf8): Text on dark chrome.
-- **Strong Text** (#1d2925): Failure excerpts and generated output text.
-- **Secondary Text** (#354640): Field labels and navigation labels.
-- **Muted Text** (#66756f): Secondary labels and supporting copy.
-- **Muted Inverse** (#9fb1ab): Supporting text on dark chrome.
-- **Rule Line** (#cfdbd7): Borders and dividers.
-- **Strong Rule Line** (#b9c8c3): Hover borders.
-- **Inverse Rule Line** (#263632): Dark chrome borders.
-- **Track Neutral** (#dce7e3): Progress bar tracks.
+- **Raised Surface** (#f8fafc): Inputs and row hover.
+- **Navigation Surface** (#f1f5f9): Table headers and subtle nav bands.
+- **Tint Surface** (#eef6f4): Quiet teal-tinted supporting surface.
+- **Logo Ink** (#122033): Logo mark background only.
+- **Ink** (#152033): Primary text.
+- **Strong Ink** (#0f172a): Headings, metric values, and important data.
+- **Secondary Text** (#334155): Labels and navigation.
+- **Muted Text** (#64748b): Supporting copy.
+- **Rule Line** (#d8e0ea): Borders and dividers.
+- **Strong Rule Line** (#b8c3d1): Hover borders.
+- **Track Neutral** (#e5edf5): Progress bar tracks.
 
 ### Named Rules
 
-**The Signal Color Rule.** Teal is for primary action, active context, or measured progress, not decoration. State colors must be paired with labels or icons.
+**The Signal Color Rule.** Teal is for primary action, progress, and evaluation signal. Indigo marks navigation state. Neither color is decorative.
 
 ## 3. Typography
 
@@ -172,11 +165,11 @@ The palette is a simple console system: a cool green-gray workspace, near-black 
 **Body Font:** Inter/system sans stack.
 **Label/Mono Font:** SFMono-Regular, Consolas, Liberation Mono for data snippets and JSONL.
 
-**Character:** The type system is compact and utilitarian. It avoids display drama so tables, form labels, metrics, and failure excerpts stay legible.
+**Character:** The type system is compact and utilitarian. It avoids display drama so tables, forms, metrics, and failure excerpts remain legible.
 
 ### Hierarchy
 
-- **Headline** (760, 26px, 1.15): Page section titles.
+- **Headline** (760, 28px, 1.15): Page section titles.
 - **Title** (760, 15px, 1.25): Panel, table, and card headings.
 - **Body** (400, 13px, 1.5): Tables, output text, failure text, and secondary content.
 - **Label** (650, 12px, 1.25): Form labels, metadata, status labels, and table headers.
@@ -187,11 +180,11 @@ The palette is a simple console system: a cool green-gray workspace, near-black 
 
 ## 4. Elevation
 
-EvalForge uses flat tonal layering with a small structural shadow. Depth is conveyed mostly through borders, surface color, and layout position. Shadows should never compete with data.
+EvalForge uses flat tonal layering with a small structural shadow. Depth is conveyed mostly through borders, surface color, and layout position.
 
 ### Shadow Vocabulary
 
-- **Structural Low** (`0 2px 8px rgba(17, 24, 28, 0.08)`): Panels and repeated operational surfaces only.
+- **Structural Low** (`0 2px 8px rgba(15, 23, 42, 0.08)`): Panels and repeated operational surfaces only.
 
 ### Named Rules
 
@@ -202,15 +195,21 @@ EvalForge uses flat tonal layering with a small structural shadow. Depth is conv
 ### Logo
 
 - **Mark:** Hexagonal signal mark with comparison brackets and a center evaluation point.
-- **Meaning:** Hex frame for forging/evaluation infrastructure, brackets for A/B comparison, center point for scored preference signal.
-- **Style:** Deep teal surface, teal strokes, 8px radius container. Do not reuse workflow icons as the brand logo.
+- **Meaning:** Hex frame for evaluation infrastructure, brackets for A/B comparison, center point for scored preference signal.
+- **Style:** Compact dark mark on a light top bar. Do not reuse workflow icons as the brand logo.
+
+### Navigation
+
+- **Style:** Horizontal tab rail under the top bar on all screen sizes.
+- **Active State:** Indigo tint, indigo border, and icon plus label.
+- **Responsive:** Rail scrolls horizontally on narrow screens without exposing a bulky scrollbar.
 
 ### Buttons
 
 - **Shape:** Medium radius (8px).
-- **Primary:** Operational teal background, white text, 38px minimum height, icon plus label when the action benefits from recognition.
-- **Hover / Focus:** Use clear focus outlines and subtle background or border shifts. Do not add glow or bounce.
-- **Secondary:** White surface, ink text, line border. Header controls use the dark raised chrome token.
+- **Primary:** Operational teal background, white text, 38px minimum height, icon plus label when useful.
+- **Hover / Focus:** Use visible focus outlines and subtle background or border shifts.
+- **Secondary:** White surface, ink text, line border.
 - **Danger:** Pale red surface, red text, red-tinted border.
 
 ### Chips
@@ -232,10 +231,6 @@ EvalForge uses flat tonal layering with a small structural shadow. Depth is conv
 - **Focus:** Use visible outlines or stronger border treatment.
 - **Error / Disabled:** Preserve text contrast; disabled state may reduce opacity but must remain understandable.
 
-### Navigation
-
-- **Style:** Dark left command rail on desktop, horizontal scroll nav on tablet/mobile. Active state uses deep teal with a teal border and inverse text.
-
 ### Tables
 
 - **Style:** Dense rows, 13px body text, 12px headers, subtle header band, and clear row dividers. Tables should scan before they decorate.
@@ -252,7 +247,8 @@ EvalForge uses flat tonal layering with a small structural shadow. Depth is conv
 
 ### Don't:
 
-- **Don't** use flashy AI SaaS gradients, glassmorphism, or glow-heavy dark mode.
+- **Don't** use dark-console styling for the main shell.
+- **Don't** use flashy AI SaaS gradients, glassmorphism, or decorative glow.
 - **Don't** turn the dashboard into a marketing-card layout.
 - **Don't** use color as the only status signal.
 - **Don't** invent unusual controls where standard product UI is clearer.
