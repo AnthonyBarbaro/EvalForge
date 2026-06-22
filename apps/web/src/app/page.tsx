@@ -21,6 +21,18 @@ import {
 import { useEffect, useMemo, useState } from "react";
 import { formatCurrency, formatMs, formatPercent } from "@/lib/format";
 
+function EvalForgeMark() {
+  return (
+    <svg className="brand-glyph" viewBox="0 0 32 32" aria-hidden="true">
+      <path className="brand-glyph-frame" d="M16 3.8 26 9.5v13L16 28.2 6 22.5v-13L16 3.8Z" />
+      <path className="brand-glyph-line" d="M12.3 12.2 8.7 16l3.6 3.8" />
+      <path className="brand-glyph-line" d="M19.7 12.2 23.3 16l-3.6 3.8" />
+      <path className="brand-glyph-line" d="M16 10.4v11.2" />
+      <circle className="brand-glyph-core" cx="16" cy="16" r="2.4" />
+    </svg>
+  );
+}
+
 type DashboardMetrics = {
   datasets: number;
   examples: number;
@@ -60,6 +72,8 @@ type Experiment = {
   models: string[];
   status: string;
   created_at: string;
+  job_id?: string | null;
+  job_backend?: string | null;
 };
 
 type Failure = {
@@ -92,6 +106,16 @@ type RegressionResult = {
   checked_at: string;
   failures: string[];
   metrics: DashboardMetrics;
+};
+
+type EvaluationJob = {
+  id: string;
+  experiment_id: number;
+  status: string;
+  backend: string;
+  created_at: string;
+  updated_at: string;
+  error: string | null;
 };
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
@@ -168,6 +192,10 @@ function parseJsonl(value: string) {
     .map((line) => JSON.parse(line));
 }
 
+function sleep(ms: number) {
+  return new Promise((resolve) => window.setTimeout(resolve, ms));
+}
+
 function MetricCard({
   label,
   value,
@@ -202,6 +230,7 @@ export default function DashboardPage() {
   const [failures, setFailures] = useState<Failure[]>(sampleFailures);
   const [task, setTask] = useState<PairwiseTask | null>(null);
   const [regression, setRegression] = useState<RegressionResult | null>(null);
+  const [activeJob, setActiveJob] = useState<EvaluationJob | null>(null);
   const [datasetName, setDatasetName] = useState("UI Uploaded Evaluation Set");
   const [datasetSlug, setDatasetSlug] = useState("ui-evals");
   const [datasetBody, setDatasetBody] = useState(seedJsonl);
@@ -303,6 +332,23 @@ export default function DashboardPage() {
     }
   }
 
+  async function pollJob(jobId: string) {
+    for (let attempt = 0; attempt < 80; attempt += 1) {
+      const job = await apiRequest<EvaluationJob>(`/jobs/${jobId}`);
+      setActiveJob(job);
+      if (job.status === "completed") {
+        setMessage(`Evaluation job completed via ${job.backend}.`);
+        return job;
+      }
+      if (job.status === "failed") {
+        throw new Error(job.error || "Evaluation job failed.");
+      }
+      setMessage(`Evaluation job ${job.status} via ${job.backend}.`);
+      await sleep(750);
+    }
+    throw new Error("Evaluation job did not finish before the dashboard polling window ended.");
+  }
+
   async function runSelectedExperiment() {
     if (!selectedExperiment) {
       setMessage("Create an experiment first.");
@@ -310,11 +356,25 @@ export default function DashboardPage() {
     }
     setBusy(true);
     try {
-      await apiRequest<Experiment>(`/experiments/${selectedExperiment.id}/run`, {
+      const run = await apiRequest<Experiment>(`/experiments/${selectedExperiment.id}/run`, {
         method: "POST",
-        body: JSON.stringify({ asynchronous: false })
+        body: JSON.stringify({ asynchronous: true })
       });
-      setMessage("Evaluation run completed.");
+      if (run.job_id) {
+        setActiveJob({
+          id: run.job_id,
+          experiment_id: run.id,
+          status: "queued",
+          backend: run.job_backend || "background",
+          created_at: new Date().toISOString(),
+          updated_at: new Date().toISOString(),
+          error: null
+        });
+        setMessage(`Evaluation job queued via ${run.job_backend || "background worker"}.`);
+        await pollJob(run.job_id);
+      } else {
+        setMessage("Evaluation run completed.");
+      }
       await refresh();
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Evaluation run failed.");
@@ -413,7 +473,7 @@ export default function DashboardPage() {
       <header className="topbar">
         <div className="brand">
           <div className="brand-mark">
-            <FlaskConical size={19} />
+            <EvalForgeMark />
           </div>
           <div>
             <h1>EvalForge</h1>
@@ -429,6 +489,12 @@ export default function DashboardPage() {
             <Activity size={14} />
             {metrics.outputs} outputs
           </span>
+          {activeJob && (
+            <span className={activeJob.status === "completed" ? "pill good" : "pill warn"}>
+              <Clock size={14} />
+              job {activeJob.status}
+            </span>
+          )}
           <button className="button" onClick={refresh} disabled={busy} title="Refresh data">
             <RefreshCw size={16} />
             Refresh
@@ -460,9 +526,14 @@ export default function DashboardPage() {
               <p>{message || "Connect the API, seed a dataset, then run and label evaluations."}</p>
             </div>
             <div className="toolbar">
-              <button className="button primary" onClick={runSelectedExperiment} disabled={busy}>
+              <button
+                className="button primary"
+                onClick={runSelectedExperiment}
+                disabled={busy}
+                aria-busy={busy}
+              >
                 <Play size={16} />
-                Run
+                {busy ? "Running" : "Run"}
               </button>
               <button className="button" onClick={trainRewardModel} disabled={busy}>
                 <Trophy size={16} />
@@ -638,9 +709,14 @@ export default function DashboardPage() {
                     <FlaskConical size={16} />
                     Create
                   </button>
-                  <button className="button primary" onClick={runSelectedExperiment} disabled={busy}>
+                  <button
+                    className="button primary"
+                    onClick={runSelectedExperiment}
+                    disabled={busy}
+                    aria-busy={busy}
+                  >
                     <Play size={16} />
-                    Run
+                    {busy ? "Running" : "Run"}
                   </button>
                 </div>
               </div>
