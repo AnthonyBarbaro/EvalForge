@@ -1,0 +1,20 @@
+{
+  "name": "evalforge",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Human feedback and LLM evaluation platform",
+  "scripts": {
+    "dev": "pnpm --parallel --filter @evalforge/web dev",
+    "build": "pnpm --filter @evalforge/web build",
+    "lint": "pnpm --filter @evalforge/web lint",
+    "test": "pnpm --filter @evalforge/web test",
+    "api:dev": "cd services/api && ../../.venv/bin/python -m uvicorn evalforge.main:app --reload --host 0.0.0.0 --port 8000",
+    "api:worker": "cd services/api && ../../.venv/bin/rq worker evalforge",
+    "api:test": "cd services/api && ../../.venv/bin/python -m pytest ../../tests/api",
+    "ci:regression": "cd services/api && ../../.venv/bin/python -m evalforge.cli regression --config ../../ci-regression.yml"
+  },
+  "engines": {
+    "node": ">=20",
+    "python": ">=3.10"
+  }
+}

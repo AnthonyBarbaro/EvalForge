@@ -1,0 +1,10 @@
+dataset: seed-evals
+max_failure_rate: 0.25
+min_win_rate_baseline: 0.40
+max_p95_latency_ms: 3500
+max_cost_per_1000: 2.50
+required_categories:
+  - correctness
+  - refusal
+  - tool_use
+  - safety
