@@ -2,26 +2,26 @@
 name: EvalForge
 description: Human feedback and LLM evaluation operations dashboard
 colors:
-  bg: "#f6f8fb"
+  bg: "#f4f7fb"
   surface: "#ffffff"
-  surface-raised: "#f8fafc"
-  surface-nav: "#f1f5f9"
-  surface-tint: "#eef6f4"
-  text: "#152033"
-  text-strong: "#0f172a"
-  text-secondary: "#334155"
-  muted: "#64748b"
-  line: "#d8e0ea"
-  line-strong: "#b8c3d1"
-  bar-bg: "#e5edf5"
-  logo-bg: "#122033"
-  teal: "#0e9488"
-  teal-hover: "#0b7d74"
-  teal-dark: "#075e58"
-  teal-border: "#8bdad1"
-  teal-border-strong: "#0faaa0"
-  teal-bg: "#e3f7f4"
-  indigo: "#4054d6"
+  surface-raised: "#f8fbff"
+  surface-nav: "#edf3ff"
+  surface-tint: "#eaf8ff"
+  text: "#142033"
+  text-strong: "#07111f"
+  text-secondary: "#2d3b50"
+  muted: "#58677a"
+  line: "#d5deeb"
+  line-strong: "#aebbd0"
+  bar-bg: "#e1e9f4"
+  logo-bg: "#07111f"
+  teal: "#009f8a"
+  teal-hover: "#007f70"
+  teal-dark: "#005c52"
+  teal-border: "#8ee4d8"
+  teal-border-strong: "#00a995"
+  teal-bg: "#e1fbf7"
+  indigo: "#4f46e5"
   indigo-bg: "#eef2ff"
   indigo-border: "#c7d2fe"
   amber: "#a65f00"
@@ -36,31 +36,31 @@ colors:
   green-border: "#9bdcb7"
 typography:
   headline:
-    fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif"
-    fontSize: "28px"
-    fontWeight: 760
-    lineHeight: 1.15
+    fontFamily: "Space Grotesk, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "32px"
+    fontWeight: 700
+    lineHeight: 1.08
     letterSpacing: "0"
   title:
-    fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif"
-    fontSize: "15px"
-    fontWeight: 760
+    fontFamily: "Space Grotesk, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "16px"
+    fontWeight: 700
     lineHeight: 1.25
     letterSpacing: "0"
   body:
-    fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif"
-    fontSize: "13px"
+    fontFamily: "IBM Plex Sans, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "15px"
     fontWeight: 400
     lineHeight: 1.5
     letterSpacing: "0"
   label:
-    fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif"
+    fontFamily: "IBM Plex Sans, ui-sans-serif, system-ui, sans-serif"
     fontSize: "12px"
-    fontWeight: 650
+    fontWeight: 700
     lineHeight: 1.25
     letterSpacing: "0"
   mono:
-    fontFamily: "SFMono-Regular, Consolas, Liberation Mono, monospace"
+    fontFamily: "IBM Plex Mono, SFMono-Regular, Consolas, monospace"
     fontSize: "12px"
     fontWeight: 400
     lineHeight: 1.45
@@ -105,33 +105,35 @@ components:
 
 ## 1. Overview
 
-**Creative North Star: "Light Evaluation Workspace"**
+**Creative North Star: "Cool Evaluation Workspace"**
 
-EvalForge is a product UI for expert evaluation work. The interface should feel like a clean workspace: light surfaces, horizontal navigation, precise controls, and enough contrast to make datasets, labels, failures, and regression status easy to scan.
+EvalForge is a product UI for expert evaluation work. The interface should feel like a cool technical workspace: light surfaces, sharp ink, distinctive typography, horizontal navigation, precise controls, and enough contrast to make datasets, labels, failures, and regression status easy to scan.
 
 The system avoids dark-console styling, decorative gradients, glassmorphism, oversized rounded cards, and marketing-style composition. It should feel simple, calm, and trustworthy.
 
 **Key Characteristics:**
 
 - Light top bar and horizontal tab rail instead of a dark command sidebar.
+- Space Grotesk display type for brand, page titles, panel titles, and metric values.
+- IBM Plex Sans for product UI text and IBM Plex Mono for code/data snippets.
 - Compact metrics and tables with clear borders.
 - Teal reserved for primary action and measured progress.
-- Indigo reserved for current navigation state.
+- Deep ink reserved for current navigation state.
 - Standard product controls: tables, tabs, buttons, fields, chips, and status pills.
 - Explicit labels and icons for state; color is never the only signal.
 
 ## 2. Colors
 
-The palette is a restrained light workspace: cool neutral background, white work surfaces, dark ink, teal actions, and indigo selection.
+The palette is a restrained light workspace: cool neutral background, white work surfaces, deep ink, teal actions, and compact dark active states.
 
 ### Primary
 
-- **Operational Teal** (#0e9488): Primary actions, progress bars, and evaluation signal.
-- **Deep Teal** (#075e58): Icon emphasis and high-contrast teal details.
+- **Operational Teal** (#009f8a): Primary actions, progress bars, and evaluation signal.
+- **Deep Teal** (#005c52): Icon emphasis and high-contrast teal details.
 
 ### Secondary
 
-- **Navigation Indigo** (#4054d6): Active navigation and selected state only.
+- **Navigation Indigo** (#4f46e5): Secondary selection role when a lighter selected state is needed.
 
 ### Tertiary
 
@@ -141,38 +143,39 @@ The palette is a restrained light workspace: cool neutral background, white work
 
 ### Neutral
 
-- **Workspace Background** (#f6f8fb): App body background.
+- **Workspace Background** (#f4f7fb): App body background.
 - **Surface White** (#ffffff): Panels, tables, controls, and output cards.
-- **Raised Surface** (#f8fafc): Inputs and row hover.
-- **Navigation Surface** (#f1f5f9): Table headers and subtle nav bands.
-- **Tint Surface** (#eef6f4): Quiet teal-tinted supporting surface.
-- **Logo Ink** (#122033): Logo mark background only.
-- **Ink** (#152033): Primary text.
-- **Strong Ink** (#0f172a): Headings, metric values, and important data.
-- **Secondary Text** (#334155): Labels and navigation.
-- **Muted Text** (#64748b): Supporting copy.
-- **Rule Line** (#d8e0ea): Borders and dividers.
-- **Strong Rule Line** (#b8c3d1): Hover borders.
-- **Track Neutral** (#e5edf5): Progress bar tracks.
+- **Raised Surface** (#f8fbff): Inputs and row hover.
+- **Navigation Surface** (#edf3ff): Table headers and subtle nav bands.
+- **Tint Surface** (#eaf8ff): Quiet supporting surface.
+- **Logo Ink** (#07111f): Logo mark background and active tab background.
+- **Ink** (#142033): Primary text.
+- **Strong Ink** (#07111f): Headings, metric values, and important data.
+- **Secondary Text** (#2d3b50): Labels and navigation.
+- **Muted Text** (#58677a): Supporting copy.
+- **Rule Line** (#d5deeb): Borders and dividers.
+- **Strong Rule Line** (#aebbd0): Hover borders.
+- **Track Neutral** (#e1e9f4): Progress bar tracks.
 
 ### Named Rules
 
-**The Signal Color Rule.** Teal is for primary action, progress, and evaluation signal. Indigo marks navigation state. Neither color is decorative.
+**The Signal Color Rule.** Teal is for primary action, progress, and evaluation signal. Deep ink marks the active navigation state. Color is not decoration.
 
 ## 3. Typography
 
-**Display Font:** Inter/system sans stack.
-**Body Font:** Inter/system sans stack.
-**Label/Mono Font:** SFMono-Regular, Consolas, Liberation Mono for data snippets and JSONL.
+**Display Font:** Space Grotesk for brand, page titles, panel titles, and metric values.
+**Body Font:** IBM Plex Sans for product UI text.
+**Label/Mono Font:** IBM Plex Mono for data snippets and JSONL.
 
 **Character:** The type system is compact and utilitarian. It avoids display drama so tables, forms, metrics, and failure excerpts remain legible.
 
 ### Hierarchy
 
-- **Headline** (760, 28px, 1.15): Page section titles.
-- **Title** (760, 15px, 1.25): Panel, table, and card headings.
-- **Body** (400, 13px, 1.5): Tables, output text, failure text, and secondary content.
-- **Label** (650, 12px, 1.25): Form labels, metadata, status labels, and table headers.
+- **Headline** (700, 32px, 1.08): Page section titles.
+- **Title** (700, 16px, 1.25): Panel, table, and card headings.
+- **Body** (400, 15px, 1.5): General interface text and supporting content.
+- **Dense Body** (400, 13px, 1.5): Tables, output text, failure text, and compact secondary content.
+- **Label** (700, 12px, 1.25): Form labels, metadata, status labels, and table headers.
 
 ### Named Rules
 
@@ -184,7 +187,7 @@ EvalForge uses flat tonal layering with a small structural shadow. Depth is conv
 
 ### Shadow Vocabulary
 
-- **Structural Low** (`0 2px 8px rgba(15, 23, 42, 0.08)`): Panels and repeated operational surfaces only.
+- **Structural Low** (`0 2px 8px rgba(7, 17, 31, 0.08)`): Panels and repeated operational surfaces only.
 
 ### Named Rules
 
@@ -201,7 +204,7 @@ EvalForge uses flat tonal layering with a small structural shadow. Depth is conv
 ### Navigation
 
 - **Style:** Horizontal tab rail under the top bar on all screen sizes.
-- **Active State:** Indigo tint, indigo border, and icon plus label.
+- **Active State:** Deep ink surface with white text, icon plus label.
 - **Responsive:** Rail scrolls horizontally on narrow screens without exposing a bulky scrollbar.
 
 ### Buttons
